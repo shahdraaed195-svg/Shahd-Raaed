@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details - Quick Cart 🔥</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛒</span>
+      <span class="logo-text">Quick<span class="accent">Cart</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="offers.html">Offers 🔥</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="login.html" class="nav-icon-btn">👤</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="offers.html">Offers 🔥</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart 🛒</a>
+  </div>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <span><a href="index.html">Home</a> › <a href="shop.html">Shop</a> › <span class="accent">Red Apples</span></span>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="section">
+    <div class="container">
+      <div class="product-detail-layout">
+
+        <!-- LEFT: Images -->
+        <div class="product-gallery">
+          <div class="gallery-main" id="mainImg">🍎</div>
+          <div class="gallery-thumbs">
+            <div class="thumb active" onclick="changeImg('🍎', this)">🍎</div>
+            <div class="thumb" onclick="changeImg('🍏', this)">🍏</div>
+            <div class="thumb" onclick="changeImg('🍎', this)">🍎</div>
+            <div class="thumb" onclick="changeImg('🍎', this)">🍎</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="product-detail-info">
+          <div class="product-badge" style="display:inline-block;margin-bottom:12px;">Hot 🔥</div>
+          <span class="product-cat">Fruits</span>
+          <h1 class="detail-title">Red Apples <span class="gradient-text">(1kg)</span></h1>
+
+          <div class="detail-rating">
+            <span class="stars-big">⭐⭐⭐⭐⭐</span>
+            <span class="rating-count">4.9 (128 reviews)</span>
+          </div>
+
+          <div class="detail-price-row">
+            <span class="detail-price">$2.99</span>
+            <span class="detail-old-price">$3.99</span>
+            <span class="detail-discount">-25% OFF 🔥</span>
+          </div>
+
+          <p class="detail-desc">
+            Fresh, crispy red apples handpicked from local orchards. Rich in vitamins, fiber, and antioxidants. Perfect for snacking, baking, or adding to salads. Always delivered fresh on the same day.
+          </p>
+
+          <div class="detail-meta">
+            <div class="meta-item"><span>📦 Weight:</span> 1 Kilogram</div>
+            <div class="meta-item"><span>🌿 Origin:</span> Local Farm</div>
+            <div class="meta-item"><span>📅 Shelf Life:</span> 7–10 days</div>
+            <div class="meta-item"><span>✅ In Stock:</span> <span class="accent">Available</span></div>
+          </div>
+
+          <div class="detail-qty">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span class="qty-num" id="qtyNum">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+
+          <div class="detail-actions">
+            <button class="btn-primary" onclick="addToCart('Red Apples', 2.99)">🛒 Add to Cart</button>
+            <button class="btn-outline" onclick="alert('Added to wishlist! ❤️')">❤️ Wishlist</button>
+          </div>
+
+          <div class="detail-badges">
+            <span class="badge-pill">⚡ Fast Delivery</span>
+            <span class="badge-pill">🌿 100% Fresh</span>
+            <span class="badge-pill">🔒 Secure Pay</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="detail-tabs">
+        <div class="tabs-header">
+          <button class="tab-btn active" onclick="showTab('desc', this)">Description</button>
+          <button class="tab-btn" onclick="showTab('nutrition', this)">Nutrition</button>
+          <button class="tab-btn" onclick="showTab('reviews', this)">Reviews (128)</button>
+        </div>
+
+        <div class="tab-content active" id="tab-desc">
+          <p>Our Red Apples are sourced from certified organic farms within 50 miles of your city. Every batch is hand-sorted for quality. They are crisp, juicy, and full of natural sweetness. Our apples are free from pesticides and artificial preservatives, making them a healthy choice for the whole family.</p>
+          <ul style="margin-top:16px; padding-left:20px; color: var(--text2);">
+            <li>✅ Certified Organic</li>
+            <li>✅ No Artificial Preservatives</li>
+            <li>✅ Hand-Sorted for Quality</li>
+            <li>✅ Same-Day Delivery Available</li>
+          </ul>
+        </div>
+
+        <div class="tab-content" id="tab-nutrition" style="display:none;">
+          <div class="nutrition-table">
+            <div class="nut-row header"><span>Nutrient</span><span>Per 100g</span></div>
+            <div class="nut-row"><span>Calories</span><span>52 kcal</span></div>
+            <div class="nut-row"><span>Carbohydrates</span><span>14g</span></div>
+            <div class="nut-row"><span>Fiber</span><span>2.4g</span></div>
+            <div class="nut-row"><span>Sugar</span><span>10g</span></div>
+            <div class="nut-row"><span>Vitamin C</span><span>5mg</span></div>
+            <div class="nut-row"><span>Potassium</span><span>107mg</span></div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-reviews" style="display:none;">
+          <div class="reviews-list">
+            <div class="review-card">
+              <div class="reviewer"><div class="reviewer-avatar">👩</div><div><strong>Sarah M.</strong><span> — ⭐⭐⭐⭐⭐</span></div></div>
+              <p>"Super fresh and crunchy! Arrived perfectly packed."</p>
+            </div>
+            <div class="review-card">
+              <div class="reviewer"><div class="reviewer-avatar">👨</div><div><strong>James K.</strong><span> — ⭐⭐⭐⭐⭐</span></div></div>
+              <p>"Best apples I've ever ordered online. Will buy again!"</p>
+            </div>
+            <div class="review-card">
+              <div class="reviewer"><div class="reviewer-avatar">👩</div><div><strong>Amira L.</strong><span> — ⭐⭐⭐⭐</span></div></div>
+              <p>"Great quality, fast delivery. Happy customer!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RELATED PRODUCTS -->
+      <div class="related-section">
+        <h2>You Might Also <span class="gradient-text">Like</span></h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-img">🍓</div>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Strawberries (500g)</h3>
+              <div class="product-footer"><span class="product-price">$3.99</span><button class="add-to-cart" onclick="addToCart('Strawberries', 3.99)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">🍊</div>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Oranges (1kg)</h3>
+              <div class="product-footer"><span class="product-price">$3.49</span><button class="add-to-cart" onclick="addToCart('Oranges', 3.49)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">🍇</div>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Red Grapes (1kg)</h3>
+              <div class="product-footer"><span class="product-price">$5.99</span><button class="add-to-cart" onclick="addToCart('Red Grapes', 5.99)">+ Add</button></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">🍌</div>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Bananas (6pcs)</h3>
+              <div class="product-footer"><span class="product-price">$2.19</span><button class="add-to-cart" onclick="addToCart('Bananas', 2.19)">+ Add</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><span class="logo-icon">🛒</span><span class="logo-text">Quick<span class="accent">Cart</span></span></a>
+          <p>Your neighborhood grocery store, now online.</p>
+        </div>
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="offers.html">Offers</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Account</h4><a href="login.html">Login</a><a href="login.html">Register</a><a href="cart.html">My Cart</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>📍 123 Market St</p><p>📞 01507083222</p><p>✉️ hello@quickcart.com</p></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 QuickCart. All rights reserved. Made with 🔥</p></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let qty = 1;
+    function changeQty(dir) {
+      qty = Math.max(1, qty + dir);
+      document.getElementById('qtyNum').textContent = qty;
+    }
+    function changeImg(emoji, el) {
+      document.getElementById('mainImg').textContent = emoji;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function showTab(tab, el) {
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).style.display = 'block';
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

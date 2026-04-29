@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop - Quick Cart 🔥</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛒</span>
+      <span class="logo-text">Quick<span class="accent">Cart</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="offers.html">Offers 🔥</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="login.html" class="nav-icon-btn">👤</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="offers.html">Offers 🔥</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart 🛒</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <h1>Our <span class="gradient-text">Shop</span> 🛒</h1>
+      <p>Browse 500+ fresh products — delivered to your door</p>
+    </div>
+  </div>
+
+  <!-- SHOP LAYOUT -->
+  <section class="section">
+    <div class="container shop-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="shop-sidebar">
+        <div class="sidebar-card">
+          <h3>🔍 Search</h3>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search products..." oninput="filterProducts()" />
+        </div>
+
+        <div class="sidebar-card">
+          <h3>📂 Categories</h3>
+          <div class="filter-list" id="categoryFilter">
+            <label class="filter-item active-filter" onclick="filterCat('all', this)">
+              <input type="radio" name="cat" checked /> All
+            </label>
+            <label class="filter-item" onclick="filterCat('fruits', this)">
+              <input type="radio" name="cat" /> 🍎 Fruits
+            </label>
+            <label class="filter-item" onclick="filterCat('vegetables', this)">
+              <input type="radio" name="cat" /> 🥦 Vegetables
+            </label>
+            <label class="filter-item" onclick="filterCat('dairy', this)">
+              <input type="radio" name="cat" /> 🥛 Dairy
+            </label>
+            <label class="filter-item" onclick="filterCat('bakery', this)">
+              <input type="radio" name="cat" /> 🍞 Bakery
+            </label>
+            <label class="filter-item" onclick="filterCat('meat', this)">
+              <input type="radio" name="cat" /> 🥩 Meat
+            </label>
+            <label class="filter-item" onclick="filterCat('snacks', this)">
+              <input type="radio" name="cat" /> 🍿 Snacks
+            </label>
+            <label class="filter-item" onclick="filterCat('drinks', this)">
+              <input type="radio" name="cat" /> 🧃 Drinks
+            </label>
+            <label class="filter-item" onclick="filterCat('frozen', this)">
+              <input type="radio" name="cat" /> 🧊 Frozen
+            </label>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>💰 Price Range</h3>
+          <input type="range" id="priceRange" min="0" max="50" value="50" oninput="updatePrice(this.value)" class="price-slider" />
+          <p class="price-label">Up to: <span id="priceVal" class="accent">$50</span></p>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>⭐ Rating</h3>
+          <div class="filter-list">
+            <label class="filter-item" onclick="filterRating(4)"><input type="radio" name="rating" /> ⭐⭐⭐⭐ & up</label>
+            <label class="filter-item" onclick="filterRating(3)"><input type="radio" name="rating" /> ⭐⭐⭐ & up</label>
+            <label class="filter-item" onclick="filterRating(0)"><input type="radio" name="rating" checked /> All</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PRODUCTS -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <p class="results-count">Showing <span id="resultCount">18</span> products</p>
+          <select class="sort-select" onchange="sortProducts(this.value)">
+            <option value="default">Sort: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="products-grid" id="shopGrid">
+
+          <div class="product-card" data-cat="fruits" data-price="2.99" data-rating="5">
+            <div class="product-badge">Hot 🔥</div>
+            <a href="product-details.html"><div class="product-img">🍎</div></a>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Red Apples (1kg)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(128)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$2.99</span>
+                <button class="add-to-cart" onclick="addToCart('Red Apples', 2.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="vegetables" data-price="4.49" data-rating="5">
+            <div class="product-badge sale">Sale!</div>
+            <a href="product-details.html"><div class="product-img">🥑</div></a>
+            <div class="product-info">
+              <span class="product-cat">Vegetables</span>
+              <h3 class="product-name">Fresh Avocado (3pcs)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(95)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$4.49</span>
+                <button class="add-to-cart" onclick="addToCart('Avocado', 4.49)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="dairy" data-price="1.89" data-rating="4">
+            <a href="product-details.html"><div class="product-img">🥛</div></a>
+            <div class="product-info">
+              <span class="product-cat">Dairy</span>
+              <h3 class="product-name">Whole Milk (1L)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(74)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$1.89</span>
+                <button class="add-to-cart" onclick="addToCart('Whole Milk', 1.89)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="fruits" data-price="3.99" data-rating="5">
+            <div class="product-badge">New!</div>
+            <a href="product-details.html"><div class="product-img">🍓</div></a>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Strawberries (500g)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(211)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$3.99</span>
+                <button class="add-to-cart" onclick="addToCart('Strawberries', 3.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="bakery" data-price="5.49" data-rating="4">
+            <a href="product-details.html"><div class="product-img">🍞</div></a>
+            <div class="product-info">
+              <span class="product-cat">Bakery</span>
+              <h3 class="product-name">Sourdough Bread</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(56)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$5.49</span>
+                <button class="add-to-cart" onclick="addToCart('Sourdough Bread', 5.49)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="meat" data-price="12.99" data-rating="5">
+            <div class="product-badge sale">-20%</div>
+            <a href="product-details.html"><div class="product-img">🥩</div></a>
+            <div class="product-info">
+              <span class="product-cat">Meat</span>
+              <h3 class="product-name">Beef Steak (500g)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(183)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$12.99</span>
+                <button class="add-to-cart" onclick="addToCart('Beef Steak', 12.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="snacks" data-price="3.49" data-rating="4">
+            <a href="product-details.html"><div class="product-img">🍿</div></a>
+            <div class="product-info">
+              <span class="product-cat">Snacks</span>
+              <h3 class="product-name">Popcorn Mix (200g)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(42)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$3.49</span>
+                <button class="add-to-cart" onclick="addToCart('Popcorn Mix', 3.49)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="drinks" data-price="2.49" data-rating="4">
+            <div class="product-badge">Hot 🔥</div>
+            <a href="product-details.html"><div class="product-img">🧃</div></a>
+            <div class="product-info">
+              <span class="product-cat">Drinks</span>
+              <h3 class="product-name">Orange Juice (1L)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(89)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$2.49</span>
+                <button class="add-to-cart" onclick="addToCart('Orange Juice', 2.49)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="vegetables" data-price="1.49" data-rating="5">
+            <a href="product-details.html"><div class="product-img">🥦</div></a>
+            <div class="product-info">
+              <span class="product-cat">Vegetables</span>
+              <h3 class="product-name">Broccoli (500g)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(67)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$1.49</span>
+                <button class="add-to-cart" onclick="addToCart('Broccoli', 1.49)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="dairy" data-price="3.29" data-rating="5">
+            <div class="product-badge sale">Sale!</div>
+            <a href="product-details.html"><div class="product-img">🧀</div></a>
+            <div class="product-info">
+              <span class="product-cat">Dairy</span>
+              <h3 class="product-name">Cheddar Cheese (200g)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(102)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$3.29</span>
+                <button class="add-to-cart" onclick="addToCart('Cheddar Cheese', 3.29)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="fruits" data-price="2.19" data-rating="4">
+            <a href="product-details.html"><div class="product-img">🍌</div></a>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Bananas (6pcs)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(154)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$2.19</span>
+                <button class="add-to-cart" onclick="addToCart('Bananas', 2.19)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="frozen" data-price="6.99" data-rating="4">
+            <div class="product-badge">New!</div>
+            <a href="product-details.html"><div class="product-img">🧊</div></a>
+            <div class="product-info">
+              <span class="product-cat">Frozen</span>
+              <h3 class="product-name">Frozen Pizza (Margherita)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(38)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$6.99</span>
+                <button class="add-to-cart" onclick="addToCart('Frozen Pizza', 6.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="bakery" data-price="4.29" data-rating="5">
+            <a href="product-details.html"><div class="product-img">🥐</div></a>
+            <div class="product-info">
+              <span class="product-cat">Bakery</span>
+              <h3 class="product-name">Butter Croissants (4pcs)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(91)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$4.29</span>
+                <button class="add-to-cart" onclick="addToCart('Croissants', 4.29)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="meat" data-price="8.99" data-rating="4">
+            <div class="product-badge sale">-15%</div>
+            <a href="product-details.html"><div class="product-img">🍗</div></a>
+            <div class="product-info">
+              <span class="product-cat">Meat</span>
+              <h3 class="product-name">Chicken Breast (1kg)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(145)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$8.99</span>
+                <button class="add-to-cart" onclick="addToCart('Chicken Breast', 8.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="drinks" data-price="1.29" data-rating="5">
+            <a href="product-details.html"><div class="product-img">💧</div></a>
+            <div class="product-info">
+              <span class="product-cat">Drinks</span>
+              <h3 class="product-name">Mineral Water (1.5L)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(203)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$1.29</span>
+                <button class="add-to-cart" onclick="addToCart('Mineral Water', 1.29)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="snacks" data-price="2.79" data-rating="4">
+            <a href="product-details.html"><div class="product-img">🍫</div></a>
+            <div class="product-info">
+              <span class="product-cat">Snacks</span>
+              <h3 class="product-name">Dark Chocolate Bar</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(77)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$2.79</span>
+                <button class="add-to-cart" onclick="addToCart('Dark Chocolate', 2.79)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="vegetables" data-price="0.99" data-rating="4">
+            <a href="product-details.html"><div class="product-img">🍅</div></a>
+            <div class="product-info">
+              <span class="product-cat">Vegetables</span>
+              <h3 class="product-name">Tomatoes (500g)</h3>
+              <div class="product-rating">⭐⭐⭐⭐ <span>(88)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$0.99</span>
+                <button class="add-to-cart" onclick="addToCart('Tomatoes', 0.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="fruits" data-price="5.99" data-rating="5">
+            <div class="product-badge">Hot 🔥</div>
+            <a href="product-details.html"><div class="product-img">🍇</div></a>
+            <div class="product-info">
+              <span class="product-cat">Fruits</span>
+              <h3 class="product-name">Red Grapes (1kg)</h3>
+              <div class="product-rating">⭐⭐⭐⭐⭐ <span>(119)</span></div>
+              <div class="product-footer">
+                <span class="product-price">$5.99</span>
+                <button class="add-to-cart" onclick="addToCart('Red Grapes', 5.99)">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- NO RESULTS -->
+        <div class="no-results" id="noResults" style="display:none;">
+          <div class="no-results-icon">🔍</div>
+          <h3>No products found</h3>
+          <p>Try a different search or category</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">🛒</span>
+            <span class="logo-text">Quick<span class="accent">Cart</span></span>
+          </a>
+          <p>Your neighborhood grocery store, now online.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="offers.html">Offers</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="login.html">Login</a>
+          <a href="login.html">Register</a>
+          <a href="cart.html">My Cart</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📍 123 Market St, City</p>
+          <p>📞 +1 234 567 8900</p>
+          <p>✉️ hello@quickcart.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 QuickCart. All rights reserved. Made with 🔥</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let currentCat = 'all';
+    let currentMaxPrice = 50;
+    let currentMinRating = 0;
+
+    function filterCat(cat, el) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active-filter'));
+      if (el) el.classList.add('active-filter');
+      applyFilters();
+    }
+
+    function updatePrice(val) {
+      currentMaxPrice = parseFloat(val);
+      document.getElementById('priceVal').textContent = '$' + parseFloat(val).toFixed(2);
+      applyFilters();
+    }
+
+    function filterRating(rating) {
+      currentMinRating = rating;
+      applyFilters();
+    }
+
+    function filterProducts() { applyFilters(); }
+
+    function applyFilters() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('#shopGrid .product-card');
+      let visible = 0;
+      cards.forEach(card => {
+        const cat = card.dataset.cat;
+        const price = parseFloat(card.dataset.price);
+        const rating = parseInt(card.dataset.rating);
+        const name = card.querySelector('.product-name').textContent.toLowerCase();
+        const matchCat = currentCat === 'all' || cat === currentCat;
+        const matchPrice = price <= currentMaxPrice;
+        const matchRating = rating >= currentMinRating;
+        const matchSearch = name.includes(search);
+        if (matchCat && matchPrice && matchRating && matchSearch) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('resultCount').textContent = visible;
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function sortProducts(val) {
+      const grid = document.getElementById('shopGrid');
+      const cards = Array.from(grid.querySelectorAll('.product-card'));
+      cards.sort((a, b) => {
+        if (val === 'price-asc') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+        if (val === 'price-desc') return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+        if (val === 'rating') return parseInt(b.dataset.rating) - parseInt(a.dataset.rating);
+        return 0;
+      });
+      cards.forEach(c => grid.appendChild(c));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Cart 🔥 - Fresh Groceries</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛒</span>
+      <span class="logo-text">Quick<span class="accent">Cart</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="offers.html">Offers 🔥</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+      <a href="login.html" class="nav-icon-btn" title="Account">👤</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="offers.html">Offers 🔥</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart 🛒</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">⚡ Free Delivery on Orders Over $50</div>
+      <h1 class="hero-title">
+        Fresh Groceries<br />
+        <span class="gradient-text">Delivered Fast 🔥</span>
+      </h1>
+      <p class="hero-sub">
+        Premium quality groceries at unbeatable prices. Shop from 500+ products and get them delivered to your door in 30 minutes.
+      </p>
+      <div class="hero-cta">
+        <a href="shop.html" class="btn-primary">Shop Now →</a>
+        <a href="offers.html" class="btn-outline">View Deals 🔥</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">500+</span>
+          <span class="stat-lbl">Products</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">10k+</span>
+          <span class="stat-lbl">Customers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">30min</span>
+          <span class="stat-lbl">Delivery</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-ring"></div>
+      <div class="hero-ring ring2"></div>
+      <div class="floating-emoji fe1">🍎</div>
+      <div class="floating-emoji fe2">🥑</div>
+      <div class="floating-emoji fe3">🍊</div>
+      <div class="floating-emoji fe4">🥦</div>
+      <div class="floating-emoji fe5">🍓</div>
+      <div class="floating-emoji fe6">🍋</div>
+      <div class="hero-center-icon">🛒</div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="section categories-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Shop by <span class="gradient-text">Category</span></h2>
+        <a href="shop.html" class="see-all">See All →</a>
+      </div>
+      <div class="categories-grid">
+        <a href="shop.html?cat=fruits" class="cat-card">
+          <div class="cat-emoji">🍎</div>
+          <span>Fruits</span>
+        </a>
+        <a href="shop.html?cat=vegetables" class="cat-card">
+          <div class="cat-emoji">🥦</div>
+          <span>Vegetables</span>
+        </a>
+        <a href="shop.html?cat=dairy" class="cat-card">
+          <div class="cat-emoji">🥛</div>
+          <span>Dairy</span>
+        </a>
+        <a href="shop.html?cat=bakery" class="cat-card">
+          <div class="cat-emoji">🍞</div>
+          <span>Bakery</span>
+        </a>
+        <a href="shop.html?cat=meat" class="cat-card">
+          <div class="cat-emoji">🥩</div>
+          <span>Meat</span>
+        </a>
+        <a href="shop.html?cat=snacks" class="cat-card">
+          <div class="cat-emoji">🍿</div>
+          <span>Snacks</span>
+        </a>
+        <a href="shop.html?cat=drinks" class="cat-card">
+          <div class="cat-emoji">🧃</div>
+          <span>Drinks</span>
+        </a>
+        <a href="shop.html?cat=frozen" class="cat-card">
+          <div class="cat-emoji">🧊</div>
+          <span>Frozen</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOT PICKS ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>🔥 <span class="gradient-text">Hot</span> Picks</h2>
+        <a href="shop.html" class="see-all">See All →</a>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-badge">Hot 🔥</div>
+          <div class="product-img">🍎</div>
+          <div class="product-info">
+            <span class="product-cat">Fruits</span>
+            <h3 class="product-name">Red Apples (1kg)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(128)</span></div>
+            <div class="product-footer">
+              <span class="product-price">$2.99</span>
+              <button class="add-to-cart" onclick="addToCart('Red Apples', 2.99)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-badge sale">Sale!</div>
+          <div class="product-img">🥑</div>
+          <div class="product-info">
+            <span class="product-cat">Vegetables</span>
+            <h3 class="product-name">Fresh Avocado (3pcs)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(95)</span></div>
+            <div class="product-footer">
+              <span class="product-price">$4.49</span>
+              <button class="add-to-cart" onclick="addToCart('Avocado', 4.49)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">🥛</div>
+          <div class="product-info">
+            <span class="product-cat">Dairy</span>
+            <h3 class="product-name">Whole Milk (1L)</h3>
+            <div class="product-rating">⭐⭐⭐⭐ <span>(74)</span></div>
+            <div class="product-footer">
+              <span class="product-price">$1.89</span>
+              <button class="add-to-cart" onclick="addToCart('Whole Milk', 1.89)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-badge">New!</div>
+          <div class="product-img">🍓</div>
+          <div class="product-info">
+            <span class="product-cat">Fruits</span>
+            <h3 class="product-name">Strawberries (500g)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(211)</span></div>
+            <div class="product-footer">
+              <span class="product-price">$3.99</span>
+              <button class="add-to-cart" onclick="addToCart('Strawberries', 3.99)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">🍞</div>
+          <div class="product-info">
+            <span class="product-cat">Bakery</span>
+            <h3 class="product-name">Sourdough Bread</h3>
+            <div class="product-rating">⭐⭐⭐⭐ <span>(56)</span></div>
+            <div class="product-footer">
+              <span class="product-price">$5.49</span>
+              <button class="add-to-cart" onclick="addToCart('Sourdough Bread', 5.49)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-badge sale">-20%</div>
+          <div class="product-img">🥩</div>
+          <div class="product-info">
+            <span class="product-cat">Meat</span>
+            <h3 class="product-name">Beef Steak (500g)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(183)</span></div>
+            <div class="product-footer">
+              <span class="product-price">$12.99</span>
+              <button class="add-to-cart" onclick="addToCart('Beef Steak', 12.99)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO BANNER ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="promo-banner">
+        <div class="promo-orb"></div>
+        <div class="promo-text">
+          <div class="promo-tag">⏰ Limited Time Offer</div>
+          <h2>Get <span class="gradient-text">30% OFF</span><br />Your First Order!</h2>
+          <p>Use code: <strong class="promo-code">QUICKCART30</strong></p>
+          <a href="shop.html" class="btn-primary">Claim Offer →</a>
+        </div>
+        <div class="promo-emojis">
+          <span class="pe1">🛍️</span>
+          <span class="pe2">🎉</span>
+          <span class="pe3">💥</span>
+          <span class="pe4">🔥</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY US ===== -->
+  <section class="section why-section">
+    <div class="container">
+      <h2 class="text-center">Why <span class="gradient-text">Quick Cart?</span></h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Delivery</h3>
+          <p>Get your groceries delivered in under 30 minutes, guaranteed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <h3>Always Fresh</h3>
+          <p>We source directly from local farms every single morning.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Best Prices</h3>
+          <p>Unbeatable prices with daily deals and weekly offers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Secure Payment</h3>
+          <p>100% safe checkout with multiple payment options available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">What Our <span class="gradient-text">Customers Say</span></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Absolutely love Quick Cart! Fresh produce every time and lightning fast delivery."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">👩</div>
+            <div>
+              <strong>Sarah M.</strong>
+              <span>Loyal Customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Best grocery app I've used. The deals are unreal and everything arrives super fresh!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">👨</div>
+            <div>
+              <strong>James K.</strong>
+              <span>Premium Member</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Quick Cart saved me so much time. I shop daily and the quality is always top-notch!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">👩</div>
+            <div>
+              <strong>Amira L.</strong>
+              <span>Regular Shopper</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">🛒</span>
+            <span class="logo-text">Quick<span class="accent">Cart</span></span>
+          </a>
+          <p>Your neighborhood grocery store, now online. Fresh, fast, and always reliable.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn">📘</a>
+            <a href="#" class="social-btn">📸</a>
+            <a href="#" class="social-btn">🐦</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="offers.html">Offers</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="login.html">Login</a>
+          <a href="login.html">Register</a>
+          <a href="cart.html">My Cart</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📍 123 Market St, City</p>
+          <p>📞 01507083222</p>
+          <p>✉️ hello@quickcart.com</p>
+          <p>🕐 9AM – 10PM Daily</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 QuickCart. All rights reserved. Made with 🔥</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

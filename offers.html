@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offers - Quick Cart 🔥</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛒</span>
+      <span class="logo-text">Quick<span class="accent">Cart</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="offers.html" class="active">Offers 🔥</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle">🌙</button>
+      <a href="login.html" class="nav-icon-btn">👤</a>
+      <a href="cart.html" class="nav-icon-btn cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="offers.html">Offers 🔥</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Login</a><a href="cart.html">Cart 🛒</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="page-header offers-header">
+    <div class="hero-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="hero-badge">🔥 New Deals Every Day</div>
+      <h1>Hot <span class="gradient-text">Offers</span> 🔥</h1>
+      <p>Grab the best deals before they're gone!</p>
+      <!-- COUNTDOWN -->
+      <div class="countdown-box">
+        <div class="cd-label">⏰ Daily Deals End In:</div>
+        <div class="countdown" id="countdown">
+          <div class="cd-unit"><span id="cdH">00</span><small>Hours</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdM">00</span><small>Mins</small></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><span id="cdS">00</span><small>Secs</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUPON CODES -->
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">🎟️ Coupon <span class="gradient-text">Codes</span></h2>
+      <div class="coupons-grid">
+        <div class="coupon-card">
+          <div class="coupon-left">
+            <div class="coupon-emoji">🔥</div>
+            <div>
+              <h3>30% OFF</h3>
+              <p>First order discount</p>
+            </div>
+          </div>
+          <div class="coupon-code" onclick="copyCode('QUICKCART30')">QUICKCART30 📋</div>
+        </div>
+        <div class="coupon-card">
+          <div class="coupon-left">
+            <div class="coupon-emoji">⚡</div>
+            <div>
+              <h3>10% OFF</h3>
+              <p>All orders this week</p>
+            </div>
+          </div>
+          <div class="coupon-code" onclick="copyCode('SAVE10')">SAVE10 📋</div>
+        </div>
+        <div class="coupon-card">
+          <div class="coupon-left">
+            <div class="coupon-emoji">🎉</div>
+            <div>
+              <h3>Free Delivery</h3>
+              <p>On orders over $30</p>
+            </div>
+          </div>
+          <div class="coupon-code" onclick="copyCode('FREEDEL')">FREEDEL 📋</div>
+        </div>
+      </div>
+      <div class="copy-toast" id="copyToast">✅ Copied to clipboard!</div>
+    </div>
+  </section>
+
+  <!-- DEALS OF THE DAY -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>🔥 Deals of the <span class="gradient-text">Day</span></h2>
+      </div>
+      <div class="products-grid">
+
+        <div class="product-card deal-card">
+          <div class="product-badge sale">-30% 🔥</div>
+          <div class="product-img">🥩</div>
+          <div class="product-info">
+            <span class="product-cat">Meat</span>
+            <h3 class="product-name">Beef Steak (500g)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(183)</span></div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">$9.09</span>
+                <span class="old-price">$12.99</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Beef Steak', 9.09)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card deal-card">
+          <div class="product-badge sale">-25% 🔥</div>
+          <div class="product-img">🍓</div>
+          <div class="product-info">
+            <span class="product-cat">Fruits</span>
+            <h3 class="product-name">Strawberries (500g)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(211)</span></div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">$2.99</span>
+                <span class="old-price">$3.99</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Strawberries', 2.99)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card deal-card">
+          <div class="product-badge sale">-20% 🔥</div>
+          <div class="product-img">🧀</div>
+          <div class="product-info">
+            <span class="product-cat">Dairy</span>
+            <h3 class="product-name">Cheddar Cheese (200g)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(102)</span></div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">$2.63</span>
+                <span class="old-price">$3.29</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Cheddar Cheese', 2.63)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card deal-card">
+          <div class="product-badge sale">-15% 🔥</div>
+          <div class="product-img">🍗</div>
+          <div class="product-info">
+            <span class="product-cat">Meat</span>
+            <h3 class="product-name">Chicken Breast (1kg)</h3>
+            <div class="product-rating">⭐⭐⭐⭐ <span>(145)</span></div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">$7.64</span>
+                <span class="old-price">$8.99</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Chicken Breast', 7.64)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card deal-card">
+          <div class="product-badge sale">-40% 🔥</div>
+          <div class="product-img">🥐</div>
+          <div class="product-info">
+            <span class="product-cat">Bakery</span>
+            <h3 class="product-name">Butter Croissants (4pcs)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(91)</span></div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">$2.57</span>
+                <span class="old-price">$4.29</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Croissants', 2.57)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card deal-card">
+          <div class="product-badge sale">-35% 🔥</div>
+          <div class="product-img">🍇</div>
+          <div class="product-info">
+            <span class="product-cat">Fruits</span>
+            <h3 class="product-name">Red Grapes (1kg)</h3>
+            <div class="product-rating">⭐⭐⭐⭐⭐ <span>(119)</span></div>
+            <div class="product-footer">
+              <div>
+                <span class="product-price">$3.89</span>
+                <span class="old-price">$5.99</span>
+              </div>
+              <button class="add-to-cart" onclick="addToCart('Red Grapes', 3.89)">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLE DEALS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="text-center">📦 Bundle <span class="gradient-text">Deals</span></h2>
+      <div class="bundles-grid">
+        <div class="bundle-card">
+          <div class="bundle-emojis">🍎 + 🍌 + 🍇</div>
+          <h3>Fruit Bundle</h3>
+          <p>3 premium fruits combo</p>
+          <div class="bundle-price"><span class="product-price">$8.99</span><span class="old-price">$12.17</span></div>
+          <button class="btn-primary" onclick="addToCart('Fruit Bundle', 8.99)">Add Bundle 🛒</button>
+        </div>
+        <div class="bundle-card featured-bundle">
+          <div class="bundle-tag">Best Value 🔥</div>
+          <div class="bundle-emojis">🥩 + 🥦 + 🍞 + 🥛</div>
+          <h3>Family Bundle</h3>
+          <p>Complete weekly essentials</p>
+          <div class="bundle-price"><span class="product-price">$19.99</span><span class="old-price">$29.37</span></div>
+          <button class="btn-primary" onclick="addToCart('Family Bundle', 19.99)">Add Bundle 🛒</button>
+        </div>
+        <div class="bundle-card">
+          <div class="bundle-emojis">🍿 + 🍫 + 🧃</div>
+          <h3>Snack Bundle</h3>
+          <p>Perfect movie night combo</p>
+          <div class="bundle-price"><span class="product-price">$6.99</span><span class="old-price">$8.77</span></div>
+          <button class="btn-primary" onclick="addToCart('Snack Bundle', 6.99)">Add Bundle 🛒</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><span class="logo-icon">🛒</span><span class="logo-text">Quick<span class="accent">Cart</span></span></a>
+          <p>Your neighborhood grocery store, now online.</p>
+        </div>
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="offers.html">Offers</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Account</h4><a href="login.html">Login</a><a href="login.html">Register</a><a href="cart.html">My Cart</a></div>
+        <div class="footer-col"><h4>Contact</h4><p>📍 123 Market St</p><p>📞 01507083222</p><p>✉️ hello@quickcart.com</p></div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 QuickCart. All rights reserved. Made with 🔥</p></div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function countdown() {
+      const now = new Date();
+      const end = new Date();
+      end.setHours(23, 59, 59, 0);
+      let diff = Math.floor((end - now) / 1000);
+      if (diff < 0) diff = 0;
+      const h = Math.floor(diff / 3600);
+      const m = Math.floor((diff % 3600) / 60);
+      const s = diff % 60;
+      document.getElementById('cdH').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdM').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdS').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(countdown, 1000);
+    countdown();
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).catch(() => {});
+      const toast = document.getElementById('copyToast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    }
+  </script>
+</body>
+</html>
